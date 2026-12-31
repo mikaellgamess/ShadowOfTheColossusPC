@@ -9,6 +9,11 @@ namespace native_renderer::detail
     inline constexpr uint64_t kGlMemoryMiB = 1024u * 1024u;
     inline constexpr uint64_t kGlCacheUnlimited = std::numeric_limits<uint64_t>::max();
 
+    constexpr uint64_t androidGlSaturatingAdd(uint64_t current, uint64_t additional)
+    {
+        return additional > kGlCacheUnlimited - current ? kGlCacheUnlimited : current + additional;
+    }
+
     struct AndroidGlMemoryPolicy
     {
         uint64_t cacheBudget;
