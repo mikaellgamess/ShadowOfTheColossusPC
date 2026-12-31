@@ -5852,11 +5852,12 @@ float4 main(float4 vUV : TEXCOORD0, uniform sampler2D uSrc, uniform sampler2D uS
                 m_heap = heapUsed();
             const bool aging = frame % kEvery == 0 && frame >= kUnused;
             const bool pressure = m_heapHigh && m_heap > m_heapHigh && frame >= m_nextPressure;
-            uint64_t cached = r->textureBytes + r->meshBytes;
+            uint64_t cached = native_renderer::detail::androidGlSaturatingAdd(r->textureBytes, r->meshBytes);
 #if defined(__ANDROID__)
-            // Plan for this frame's uploads before the worker allocates them.
-            // The draw and upload sets below keep their live resources safe.
-            cached += m_submittedUploadBytes;
+            // Count every CPU-side upload still in flight, not only this frame's
+            // submission. This includes the recording, side queue and worker batch,
+            // so cache eviction sees the transient memory peak during area changes.
+            cached = native_renderer::detail::androidGlSaturatingAdd(cached, m_stagedUploadBytes);
 #endif
             const bool overBudget = cached > m_cacheBudget && frame >= m_nextBudget;
             if (!aging && !pressure && !overBudget)
