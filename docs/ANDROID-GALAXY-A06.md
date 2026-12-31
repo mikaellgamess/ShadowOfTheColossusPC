@@ -9,8 +9,10 @@ até 4 GiB de RAM física, incluindo o Galaxy A06 4G de 4 GB.
   preset nativo **Baixo**.
 - O preset usa escala interna de 0,5× (256 × 224 a partir da referência
   512 × 448), filtragem bilinear e FXAA desligado.
-- O ajuste é aplicado uma única vez. Preferências já existentes são respeitadas;
-  depois da inicialização, o usuário pode trocar o preset normalmente.
+- O ajuste é aplicado uma única vez. Preferências visuais e de apresentação
+  já existentes são respeitadas; salvar apenas volume ou o contador de FPS não
+  impede a aplicação do perfil inicial.
+- Depois da inicialização, o usuário pode trocar o preset normalmente.
 - Não forçamos limite de 30 FPS nem desligamos sombras, reflexos ou partículas:
   isso precisa ser medido no aparelho, e o limitador de 30 FPS também pode
   alongar telas de carregamento.
