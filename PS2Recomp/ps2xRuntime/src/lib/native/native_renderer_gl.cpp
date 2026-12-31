@@ -5852,12 +5852,14 @@ float4 main(float4 vUV : TEXCOORD0, uniform sampler2D uSrc, uniform sampler2D uS
                 m_heap = heapUsed();
             const bool aging = frame % kEvery == 0 && frame >= kUnused;
             const bool pressure = m_heapHigh && m_heap > m_heapHigh && frame >= m_nextPressure;
-            uint64_t cached = native_renderer::detail::androidGlSaturatingAdd(r->textureBytes, r->meshBytes);
 #if defined(__ANDROID__)
+            uint64_t cached = native_renderer::detail::androidGlSaturatingAdd(r->textureBytes, r->meshBytes);
             // Count every CPU-side upload still in flight, not only this frame's
             // submission. This includes the recording, side queue and worker batch,
             // so cache eviction sees the transient memory peak during area changes.
             cached = native_renderer::detail::androidGlSaturatingAdd(cached, m_stagedUploadBytes);
+#else
+            uint64_t cached = r->textureBytes + r->meshBytes;
 #endif
             const bool overBudget = cached > m_cacheBudget && frame >= m_nextBudget;
             if (!aging && !pressure && !overBudget)
