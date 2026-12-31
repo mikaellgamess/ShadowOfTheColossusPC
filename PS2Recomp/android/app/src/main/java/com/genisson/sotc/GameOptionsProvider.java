@@ -1,5 +1,6 @@
 package com.genisson.sotc;
 
+import android.app.ActivityManager;
 import android.content.ContentProvider;
 import android.content.ContentValues;
 import android.content.Context;
@@ -13,7 +14,36 @@ import android.text.TextUtils;
 public final class GameOptionsProvider extends ContentProvider {
     private static final String FPS_POSITION = "fps_position";
 
-    @Override public boolean onCreate() { return true; }
+    @Override public boolean onCreate() {
+        Context context = getContext();
+        if (context == null) return false;
+
+        SharedPreferences preferences = context.getSharedPreferences("sotc-game-options", Context.MODE_PRIVATE);
+        String initializedKey = AndroidPerformanceDefaults.INITIALIZED_KEY;
+        if (preferences.getBoolean(initializedKey, false)) return true;
+
+        // Respect any graphics options already chosen by the user or imported from an older build.
+        for (GameOptions.Option option : GameOptions.Option.values()) {
+            if (preferences.contains(option.name())) {
+                preferences.edit().putBoolean(initializedKey, true).apply();
+                return true;
+            }
+        }
+
+        ActivityManager manager = (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
+        if (manager == null) return true;
+        ActivityManager.MemoryInfo memory = new ActivityManager.MemoryInfo();
+        manager.getMemoryInfo(memory);
+        if (memory.totalMem <= 0) return true;
+
+        SharedPreferences.Editor editor = preferences.edit();
+        if (AndroidPerformanceDefaults.useLowPreset(memory.totalMem)) {
+            // Preset 0 is the native Low profile (256 x 224, bilinear, no FXAA).
+            editor.putFloat(GameOptions.Option.PRESET.name(), 0.0f);
+        }
+        editor.putBoolean(initializedKey, true).apply();
+        return true;
+    }
 
     @Override public Bundle call(String method, String key, Bundle arguments) {
         if ("controller-read".equals(method) || "controller-write".equals(method)) {
