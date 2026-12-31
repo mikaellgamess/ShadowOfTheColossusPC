@@ -10,6 +10,8 @@ static_assert(!androidGlCanStageUpload(48, 1, 48));
 static_assert(androidGlCanStageUpload(0, 96, 48));
 static_assert(!androidGlCanStageUpload(96, 1, 48));
 static_assert(androidGlCanStageUpload(0, 1, 0));
+static_assert(androidGlSaturatingAdd(192, 48) == 240);
+static_assert(androidGlSaturatingAdd(kGlCacheUnlimited - 8, 16) == kGlCacheUnlimited);
 static_assert(!androidGlCanStageUpload(1, 1, 0));
 static_assert(!androidGlCanStageUpload(kGlCacheUnlimited - 1, 2, kGlCacheUnlimited));
 

@@ -1,7 +1,9 @@
 name: Android
+# Manual dispatch is available from the Actions tab for any selected branch.
 on:
+  workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, android-a06]
     paths:
       - 'PS2Recomp/**'
       - 'game/overrides/**'
@@ -87,10 +89,11 @@ jobs:
             PS2Recomp/android/app/src/main/java/com/genisson/sotc/DiscRepository.java \
             PS2Recomp/android/app/src/main/java/com/genisson/sotc/StageObjectCache.java \
             PS2Recomp/android/app/src/main/java/com/genisson/sotc/PreparationWorkers.java \
+            PS2Recomp/android/app/src/main/java/com/genisson/sotc/AndroidPerformanceDefaults.java \
             PS2Recomp/android/app/src/main/java/com/genisson/sotc/DisplayPacing.java \
             tests/android/TouchInputStateTest.java tests/android/ControllerMappingTest.java tests/android/DiscImageImporterTest.java \
             tests/android/DiscRepositoryTest.java tests/android/StageObjectCacheTest.java \
-            tests/android/PreparationWorkersTest.java tests/android/DisplayPacingTest.java
+            tests/android/PreparationWorkersTest.java tests/android/DisplayPacingTest.java tests/android/AndroidPerformanceDefaultsTest.java
           java -cp /tmp/sotc-java-tests com.genisson.sotc.TouchInputStateTest
           java -cp /tmp/sotc-java-tests com.genisson.sotc.ControllerMappingTest
           java -cp /tmp/sotc-java-tests com.genisson.sotc.DiscImageImporterTest
@@ -98,6 +101,7 @@ jobs:
           java -cp /tmp/sotc-java-tests com.genisson.sotc.StageObjectCacheTest
           java -cp /tmp/sotc-java-tests com.genisson.sotc.PreparationWorkersTest
           java -cp /tmp/sotc-java-tests com.genisson.sotc.DisplayPacingTest
+          java -cp /tmp/sotc-java-tests com.genisson.sotc.AndroidPerformanceDefaultsTest
       - name: Compile ARM64 runtime and Android instrumentation without game data
         working-directory: PS2Recomp/android
         run: bash gradlew assembleDebug assembleDebugAndroidTest lintDebug --no-daemon --max-workers=2
