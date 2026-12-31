@@ -1,7 +1,8 @@
 name: Android
 on:
+  workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, android-a06]
     paths:
       - 'PS2Recomp/**'
       - 'game/overrides/**'
