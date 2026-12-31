@@ -22,12 +22,11 @@ public final class GameOptionsProvider extends ContentProvider {
         String initializedKey = AndroidPerformanceDefaults.INITIALIZED_KEY;
         if (preferences.getBoolean(initializedKey, false)) return true;
 
-        // Respect any graphics options already chosen by the user or imported from an older build.
-        for (GameOptions.Option option : GameOptions.Option.values()) {
-            if (preferences.contains(option.name())) {
-                preferences.edit().putBoolean(initializedKey, true).apply();
-                return true;
-            }
+        // Preserve actual visual/performance choices, but do not mistake volume
+        // or the FPS counter for a previously selected graphics profile.
+        if (AndroidPerformanceDefaults.hasSavedGraphicsOptions(preferences.getAll().keySet())) {
+            preferences.edit().putBoolean(initializedKey, true).apply();
+            return true;
         }
 
         ActivityManager manager = (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
