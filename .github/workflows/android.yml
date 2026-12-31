@@ -1,4 +1,5 @@
 name: Android
+# Manual dispatch is available from the Actions tab for any selected branch.
 on:
   workflow_dispatch:
   push:
