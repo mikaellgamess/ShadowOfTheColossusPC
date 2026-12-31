@@ -13,6 +13,9 @@ até 4 GiB de RAM física, incluindo o Galaxy A06 4G de 4 GB.
   já existentes são respeitadas; salvar apenas volume ou o contador de FPS não
   impede a aplicação do perfil inicial.
 - Depois da inicialização, o usuário pode trocar o preset normalmente.
+- O orçamento do cache também considera uploads ainda em preparação (gravação,
+  fila lateral e lote em processamento), para não subestimar o pico transitório
+  de memória durante a troca de áreas. A soma usa saturação contra overflow.
 - Não forçamos limite de 30 FPS nem desligamos sombras, reflexos ou partículas:
   isso precisa ser medido no aparelho, e o limitador de 30 FPS também pode
   alongar telas de carregamento.
